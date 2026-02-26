@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <system xmlns="http://www.eiffel.com/developers/xml/configuration-1-2-0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.eiffel.com/developers/xml/configuration-1-2-0 http://www.eiffel.com/developers/xml/configuration-1-2-0.xsd" name="mbox_support" uuid="B4ADC4C8-7BF3-4E61-A3AE-0F1EB4689F97">
 	<target name="mbox_support">
-		<root class="MBOX_APPLICATION" feature="make"/>
+		<root all_classes="true"/>
 		<option profile="false" warning="true">
 			<assertions/>
 		</option>
@@ -12,11 +12,14 @@
 				<build value="finalize"/>
 			</condition>
 		</post_compile_action>
-		<precompile name="base_pre" location="$ISE_PRECOMP\base.ecf"/>
 		<library name="base" location="$ISE_LIBRARY\library\base\base.ecf"/>
-		<library name="gobo" location="$ISE_LIBRARY\library\gobo\gobo.ecf"/>
+		<library name="gobo_kernel" location="$ISE_LIBRARY\library\gobo\gobo_kernel.ecf"/>
+		<library name="gobo_string" location="$ISE_LIBRARY\library\gobo\gobo_string.ecf"/>
+		<library name="gobo_structure" location="$ISE_LIBRARY\library\gobo\gobo_structure.ecf"/>
+		<library name="gobo_time" location="$ISE_LIBRARY\library\gobo\gobo_time.ecf"/>
+		<library name="gobo_regexp" location="$ISE_LIBRARY\library\gobo\gobo_regexp.ecf"/>
 		<library name="time" location="$ISE_LIBRARY\library\time\time.ecf"/>
-		<cluster name="mbox_support" location=".\src\">
+		<cluster name="mbox_support" location=".\">
 			<file_rule>
 				<exclude>/EIFGENs$</exclude>
 				<exclude>/.svn$</exclude>
@@ -24,14 +27,9 @@
 			</file_rule>
 		</cluster>
 	</target>
-	<target name="mbox_support_dotnet" extends="mbox_support">
-		<setting name="msil_generation" value="true"/>
-	</target>
 	<target name="mbox_support_gui" extends="mbox_support">
-		<root class="MBOX_SUPPORT_GRAPHICAL_APPLICATION" feature="make_and_launch"/>
+		<root all_classes="true"/>
 		<setting name="executable_name" value="mbox_support_gui"/>
-		<library name="eiffel_src_framework" location="$EIFFEL_SRC\framework\framework.ecf"/>
 		<library name="vision2" location="$ISE_LIBRARY\library\vision2\vision2.ecf"/>
-		<cluster name="gui" location=".\src\graphical\" recursive="true"/>
 	</target>
 </system>

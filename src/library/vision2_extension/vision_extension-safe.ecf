@@ -8,15 +8,21 @@
 			<exclude>/CVS$</exclude>
 			<exclude>/.svn$</exclude>
 		</file_rule>
-		<option warning="true" full_class_checking="true" is_attached_by_default="true" void_safety="all" >
+		<option warning="true" full_class_checking="true" is_attached_by_default="false" void_safety="none" >
 		</option>
-		<library name="base" location="$ISE_LIBRARY\library\base\base-safe.ecf"/>
-		<library name="vision2" location="$ISE_LIBRARY\library\vision2\vision2-safe.ecf" />
-		<library name="vision2_extension" location="$ISE_LIBRARY\library\vision2_extension\vision2_extension-safe.ecf" />
+		<library name="base" location="$ISE_LIBRARY\library\base\base.ecf"/>
+		<library name="gobo_kernel" location="$ISE_LIBRARY\library\gobo\gobo_kernel.ecf"/>
+		<library name="gobo_structure" location="$ISE_LIBRARY\library\gobo\gobo_structure.ecf"/>
+		<library name="vision2" location="$ISE_LIBRARY\library\vision2\vision2.ecf" />
+		<library name="vision2_extension" location="$ISE_LIBRARY\library\vision2_extension\vision2_extension.ecf" />
 
 		<cluster name="action" location=".\action" recursive="true" />
 		<cluster name="tooltip" location=".\tooltip" recursive="true" />
-		<cluster name="grid" location=".\grid" recursive="true" />
-		<cluster name="widgets" location=".\widgets" recursive="true" />
+		<cluster name="widgets" location=".\widgets" recursive="true">
+			<file_rule>
+				<exclude>/enhanced_grid\.e$</exclude>
+				<exclude>/sortable_multi_column_list\.e$</exclude>
+			</file_rule>
+		</cluster>
 	</target>
 </system>

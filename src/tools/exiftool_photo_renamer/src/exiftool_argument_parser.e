@@ -31,6 +31,8 @@ feature {NONE} -- Access
 
 	version: STRING = "0.1"
 
+	copyright: STRING = ""
+
 	non_switched_argument_description: STRING_8 = "Folder containing the pictures"
 			-- <Precursor>
 

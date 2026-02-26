@@ -171,7 +171,9 @@ feature {NONE} -- Initialization
 						l_arg := l_user
 					end
 					if attached t.user_timeline (0, l_arg, Void, 0, 0, 0) as l_statuses then
-						print ("%NTimeline [" + l_arg + "]:%N")
+						if attached l_arg as la then
+							print ("%NTimeline [" + la + "]:%N")
+						end
 						display_full_statuses (l_statuses, "-----------------------------------")
 					end
 				elseif l_action.is_case_insensitive_equal ("friends_updates") then
