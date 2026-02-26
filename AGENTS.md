@@ -26,6 +26,13 @@ EiffelStudio is installed at `/home/ubuntu/eiffel/Eiffel_25.12`. Environment var
 - Serve docs: `cd docs && jekyll serve --host 0.0.0.0 --port 4000`
 - The markdown files in `docs/` lack Jekyll front matter, so they are served as raw markdown locally (GitHub Pages renders them differently).
 
+### Compile All (CI equivalent)
+
+- Run all compilations: `compile_all -l src -melt -c_compile -clean -log_verbose -list_failures -logdir /tmp/compile_all_logs -compdir /tmp/compile_all_eifgens -options "platform=unix" -ignore src/compile_all_ignore.ini`
+- The `compile_all` tool is bundled with EiffelStudio and compiles every target in every `.ecf` file found under the given directory.
+- `src/compile_all_ignore.ini` excludes `repo_review` (needs external SVN/XML-RPC/encryption libraries not in the repo).
+- GitLab CI configuration is in `.gitlab-ci.yml`.
+
 ### Linting / Testing
 
 - There is no formal linter or test framework in this codebase.
