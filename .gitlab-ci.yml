@@ -1,0 +1,36 @@
+stages:
+  - compile
+
+compile_all:
+  stage: compile
+  image: ubuntu:24.04
+  variables:
+    ISE_PLATFORM: linux-x86-64
+  before_script:
+    - apt-get update && apt-get install -y curl bzip2 build-essential libgtk-3-dev libxtst-dev
+    - mkdir -p /opt/eiffel && cd /opt/eiffel
+    - curl -sSL https://www.eiffel.org/setup/install.sh | bash -s latest linux-x86-64
+    - export ISE_EIFFEL=$(ls -d /opt/eiffel/Eiffel_*)
+    - export PATH=$ISE_EIFFEL/studio/spec/$ISE_PLATFORM/bin:$ISE_EIFFEL/tools/spec/$ISE_PLATFORM/bin:$ISE_EIFFEL/library/gobo/spec/$ISE_PLATFORM/bin:$PATH
+    - ec -version
+  script:
+    - export ISE_EIFFEL=$(ls -d /opt/eiffel/Eiffel_*)
+    - export PATH=$ISE_EIFFEL/studio/spec/$ISE_PLATFORM/bin:$ISE_EIFFEL/tools/spec/$ISE_PLATFORM/bin:$ISE_EIFFEL/library/gobo/spec/$ISE_PLATFORM/bin:$PATH
+    - mkdir -p /tmp/compile_all_eifgens /tmp/compile_all_logs
+    - cd $CI_PROJECT_DIR
+    - compile_all
+        -l src
+        -melt
+        -c_compile
+        -clean
+        -log_verbose
+        -list_failures
+        -logdir /tmp/compile_all_logs
+        -compdir /tmp/compile_all_eifgens
+        -options "platform=unix"
+        -ignore src/compile_all_ignore.ini
+  artifacts:
+    when: always
+    paths:
+      - /tmp/compile_all_logs/
+    expire_in: 1 week
