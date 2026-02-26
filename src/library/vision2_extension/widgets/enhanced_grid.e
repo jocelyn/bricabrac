@@ -1,4 +1,4 @@
-indexing
+note
 	description: "Objects that represents a GRID containing Object values (for debugging)"
 	author: ""
 	date: "$Date$"
